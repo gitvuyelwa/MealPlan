@@ -1,0 +1,151 @@
+* {
+    font-family: "Google Sans Code", monospace;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    --lavender: #B6AFE4;
+    --blue: #65A1C8;
+    --chocolate: #41303E;
+    --brown: #724646;
+    margin: 5px;
+}
+
+
+header,
+nav,
+main {
+    text-align: center;
+    padding: 1rem 10px;
+
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: solid 1px #65A1C8;
+    background-color: #41303E;
+}
+
+/*COME BACK*/
+header img {
+    display: block;
+    width: 50px;
+    height: auto;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+nav {
+    grid-column: 1/4;
+    display: flex;
+}
+
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    gap: 1.7rem;
+    text-align: center;
+    list-style: none;
+    padding: 1rem 0;
+    color: #e3dfffff;
+}
+
+nav ul li a {
+    border-radius: 8px;
+    display: flex;
+    text-align: center;
+    text-decoration: none;
+    color: #e3dfffff;
+}
+
+nav ul li.current {
+    background-color: #6c698dff;
+}
+
+nav a:hover {
+    color: #65A1C8;
+}
+
+/*hamburger*/
+.hamburger {
+    display: none;
+    background: transparent;
+    color: #e3dfff;
+    margin: 0;
+}
+
+.hamburger::after {
+    content: "\2630";
+    font-size: 1.5rem;
+}
+
+.hamburger.show::after {
+    content: "\00D7";
+    font-size: 2rem;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    margin: 1em 0;
+}
+
+button {
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    background-color: transparent;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+button:hover {
+    background-color: grey;
+}
+
+h1 {
+    color: #65A1C8
+}
+
+footer {
+    background-color: #41303E;
+    color: #e3dfffff;
+    padding: 1rem 10px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+}
