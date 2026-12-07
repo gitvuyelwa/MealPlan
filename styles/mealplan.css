@@ -1,37 +1,87 @@
-* {
-    font-family: "Google Sans Code", monospace;
-    font-optical-sizing: auto;
-    font-weight: 300;
-    font-style: normal;
-    --lavender: #B6AFE4;
-    --blue: #65A1C8;
-    --chocolate: #41303E;
+/* ==========================================================================
+   Meal Plan 101 styles
+   1. Design tokens   2. Base   3. Header & nav   4. Buttons & forms
+   5. Meal cards      6. Detail 7. Planner        8. Grocery list
+   9. Messages, dialog, toast   10. Footer        11. Animations
+   ========================================================================== */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+    --lavender: #b6afe4;
+    --lavender-soft: #f3f1fd;
+    --blue: #65a1c8;
+    --blue-dark: #2c6a94;
+    /* text/links on light backgrounds (AA contrast) */
+    --chocolate: #41303e;
     --brown: #724646;
-    margin: 5px;
+    --text-light: #e3dfff;
+    --ink: #2a2029;
+    --muted: #4f4553;
+    /* secondary text (AA on white and lavender-soft) */
+    --line: #d8d3ee;
+    --tomato: #a8321f;
+    --current: #5a5779;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgb(65 48 62 / 0.12);
+    --font-body: "Google Sans Code", ui-monospace, monospace;
+    --font-head: Fraunces, Georgia, serif;
 }
 
-
-header,
-nav,
-main {
-    text-align: center;
-    padding: 1rem 10px;
-
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-header {
+body {
+    margin: 0;
+    min-height: 100;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: solid 1px #65A1C8;
-    background-color: #41303E;
+    flex-direction: column;
+    font-family: var(--font-body);
+    font-weight: 400;
+    background: #fff;
+    color: var(--ink);
+    line-height: 1.5;
 }
 
-/*COME BACK*/
-header img {
-    display: block;
-    width: 50px;
-    height: auto;
+h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--blue-dark);
+}
+
+h2 {
+    font-size: 1.35rem;
+    margin-top: 1.5rem;
+    color: var(--chocolate);
+}
+
+h3 {
+    font-size: 1rem;
+    margin: 0.5rem 0 0.25rem;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+a {
+    color: var(--blue-dark);
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 img {
@@ -40,44 +90,121 @@ img {
     height: auto;
 }
 
-nav {
-    grid-column: 1/4;
-    display: flex;
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
 }
 
-
-nav ul {
-    display: flex;
-    flex-direction: row;
-    gap: 1.7rem;
-    text-align: center;
-    list-style: none;
-    padding: 1rem 0;
-    color: #e3dfffff;
+#app:focus {
+    outline: none;
 }
 
-nav ul li a {
+:focus-visible {
+    outline: 3px solid var(--blue-dark);
+    outline-offset: 2px;
+}
+
+/* Visually hidden but still read by screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    z-index: 20;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    color: var(--chocolate);
     border-radius: 8px;
+}
+
+.skip:focus {
+    left: 0.5rem;
+}
+
+/* ---------- 3. Header & nav ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
-    text-align: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--chocolate);
+    border-bottom: 3px solid var(--blue);
+}
+
+.site-header :focus-visible {
+    outline-color: var(--text-light);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-light);
     text-decoration: none;
-    color: #e3dfffff;
+    font: 700 1.4rem var(--font-head);
 }
 
-nav ul li.current {
-    background-color: #6c698dff;
+.brand img {
+    width: 50px;
+    height: 50px;
+    transition: transform 0.4s ease;
 }
 
-nav a:hover {
-    color: #65A1C8;
+.brand:hover img {
+    transform: rotate(-12deg) scale(1.05);
 }
 
-/*hamburger*/
+.navigation ul {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.navigation a {
+    display: block;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.navigation a:hover {
+    background: rgb(255 255 255 / 0.12);
+}
+
+.navigation a[aria-current="page"] {
+    background: var(--current);
+    color: #fff;
+    font-weight: 700;
+}
+
 .hamburger {
     display: none;
+    min-width: 44px;
     background: transparent;
-    color: #e3dfff;
-    margin: 0;
+    color: var(--text-light);
+    border: none;
+}
+
+.hamburger:hover {
+    background: rgb(255 255 255 / 0.12);
 }
 
 .hamburger::after {
@@ -88,64 +215,626 @@ nav a:hover {
 .hamburger.show::after {
     content: "\00D7";
     font-size: 2rem;
+    line-height: 1;
 }
 
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1em;
-    margin: 1em 0;
-}
-
-button {
-    padding: 10px 15px;
-    margin-right: 10px;
-    cursor: pointer;
-    background-color: transparent;
-    color: black;
-    border: none;
-    border-radius: 5px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-}
-
-button:hover {
-    background-color: grey;
-}
-
-h1 {
-    color: #65A1C8
-}
-
-footer {
-    background-color: #41303E;
-    color: #e3dfffff;
-    padding: 1rem 10px;
-    text-align: center;
-}
-
-@media (max-width: 700px) {
-    header {
-        flex-wrap: wrap;
-    }
-
+@media (max-width: 760px) {
     .hamburger {
         display: block;
     }
 
-    nav {
+    .navigation {
         display: none;
         width: 100%;
     }
 
-    nav.show {
-        display: flex;
+    .navigation.show {
+        display: block;
+        animation: slide-down 0.25s ease both;
     }
 
-    nav ul {
+    .navigation ul {
         flex-direction: column;
-        width: 100%;
-        gap: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+}
+
+/* ---------- 4. Buttons & forms ---------- */
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--chocolate);
+    border-radius: 8px;
+    background: var(--chocolate);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+button:hover,
+.button:hover {
+    background: var(--blue-dark);
+    border-color: var(--blue-dark);
+    color: #fff;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button.secondary {
+    background: #fff;
+    color: var(--chocolate);
+}
+
+button.secondary:hover {
+    background: var(--lavender-soft);
+    color: var(--chocolate);
+    border-color: var(--chocolate);
+}
+
+button.small {
+    min-height: 36px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+button.fav[aria-pressed="true"] {
+    color: var(--tomato);
+    border-color: var(--tomato);
+}
+
+input,
+select {
+    font: inherit;
+    min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+}
+
+input:focus-visible,
+select:focus-visible {
+    border-color: var(--blue-dark);
+}
+
+label {
+    font-size: 0.9rem;
+}
+
+.hero {
+    margin: -1.5rem -1rem 1.5rem;
+    padding: 2.5rem 1rem 2rem;
+    background:
+        radial-gradient(circle at 85% 20%, rgb(182 175 228 / 0.55), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgb(101 161 200 / 0.35), transparent 40%),
+        var(--lavender-soft);
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.hero p {
+    max-width: 55ch;
+    color: var(--muted);
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.search-form input {
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 0.5rem;
+}
+
+.filters select {
+    margin-left: 0.4rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.chip {
+    border-radius: 999px;
+    background: #fff;
+    color: var(--chocolate);
+    border-color: var(--lavender);
+}
+
+.chip:hover {
+    background: var(--lavender);
+    color: var(--ink);
+    border-color: var(--lavender);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+}
+
+/* ---------- 5. Meal cards ---------- */
+.meal-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.meal-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem;
+    background: var(--lavender-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    animation: fade-up 0.4s ease both;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Stagger the card entrance animation */
+.meal-card:nth-child(2) {
+    animation-delay: 0.04s;
+}
+
+/* .meal-card:nth-child(3) {
+    animation-delay: 0.08s;
+}
+
+.meal-card:nth-child(4) {
+    animation-delay: 0.12s;
+}
+
+.meal-card:nth-child(5) {
+    animation-delay: 0.16s;
+}
+
+.meal-card:nth-child(6) {
+    animation-delay: 0.2s;
+}
+
+.meal-card:nth-child(n + 7) {
+    animation-delay: 0.24s;
+} */
+
+.meal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--lavender);
+}
+
+.meal-card a {
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.meal-card a:hover h3 {
+    color: var(--blue-dark);
+    text-decoration: underline;
+}
+
+.meal-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.meal-card .actions {
+    margin: auto 0 0;
+    padding-top: 0.5rem;
+}
+
+.meal-card button {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.25rem 0;
+}
+
+.tag {
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: var(--lavender);
+    color: var(--ink);
+    font-size: 0.8rem;
+}
+
+/* ---------- 6. Detail page ---------- */
+.back {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+}
+
+.detail {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.detail>img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+@media (min-width: 700px) {
+    .detail {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.ingredients li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.steps {
+    padding-left: 1.5rem;
+    max-width: 70ch;
+    list-style: decimal;
+}
+
+.steps li {
+    margin-bottom: 0.75rem;
+}
+
+#nutrition-panel,
+#estimate-out {
+    margin-top: 0.75rem;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.tile {
+    padding: 0.5rem;
+    text-align: center;
+    background: var(--lavender-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    animation: pop-in 0.35s ease both;
+}
+
+.tile:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.tile:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.tile:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.tile dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.tile dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.note,
+.empty {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- 7. Planner ---------- */
+.planner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.day {
+    padding: 0.75rem;
+    background: var(--lavender-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    animation: fade-up 0.4s ease both;
+}
+
+.day h2 {
+    margin-top: 0;
+}
+
+.slot {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.slot-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.slot select {
+    min-height: 36px;
+    font-size: 0.8rem;
+}
+
+.week {
+    margin-top: 1.5rem;
+}
+
+/* ---------- 8. Grocery list ---------- */
+.grocery li {
+    border-bottom: 1px solid var(--line);
+}
+
+.grocery label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.grocery input {
+    min-height: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--chocolate);
+}
+
+.grocery .item-name {
+    transition: color 0.2s ease;
+}
+
+.grocery input:checked+.item-name {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.qty {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- 9. Messages, dialog, toast ---------- */
+.banner {
+    padding: 1rem;
+    border: 2px solid var(--tomato);
+    border-radius: 8px;
+    background: #fff;
+    animation: fade-up 0.3s ease both;
+}
+
+.banner button {
+    margin-top: 0.5rem;
+}
+
+dialog {
+    width: min(26rem, 92vw);
+    margin: auto;
+    padding: 1.5rem;
+    border: 2px solid var(--chocolate);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--ink);
+}
+
+dialog[open] {
+    animation: fade-up 0.25s ease both;
+}
+
+dialog::backdrop {
+    background: rgb(42 32 41 / 0.55);
+}
+
+dialog h2 {
+    margin-top: 0;
+}
+
+dialog label {
+    display: block;
+    margin: 0.75rem 0 0.25rem;
+    font-weight: 600;
+}
+
+dialog select {
+    width: 100%;
+}
+
+.dialog-meal {
+    font-weight: 700;
+    color: var(--blue-dark);
+}
+
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 30;
+    margin: 0;
+    padding: 0.7rem 1.25rem;
+    border-radius: 8px;
+    background: var(--chocolate);
+    color: #fff;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 2rem);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- 10. Footer ---------- */
+.site-footer {
+    padding: 1.25rem 1rem;
+    background: var(--chocolate);
+    color: var(--text-light);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.site-footer a {
+    color: #fff;
+}
+
+.site-footer :focus-visible {
+    outline-color: var(--text-light);
+}
+
+/* ---------- 11. Animations ---------- */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.15) rotate(-4deg);
+    }
+
+    60% {
+        transform: scale(0.96) rotate(3deg);
+    }
+}
+
+#app.enter {
+    animation: fade-in 0.35s ease;
+}
+
+/* Loading placeholders */
+.skeleton {
+    animation: none;
+}
+
+.skeleton-img,
+.skeleton-line {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #e4e0f5 25%, #f7f6fd 50%, #e4e0f5 75%) 0 0 / 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton-img {
+    aspect-ratio: 1;
+}
+
+.skeleton-line {
+    height: 1rem;
+    margin-top: 0.6rem;
+    width: 70%;
+}
+
+/* Played on "Add to plan" after a meal is added */
+.bounce {
+    animation: bounce 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

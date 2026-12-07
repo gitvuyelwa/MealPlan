@@ -1,35 +1,68 @@
 <!DOCTYPE html>
-<html lang="EN">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale = 1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meal Plan 101 | Meals at your fingertips</title>
-    <meta name="description" content="Find recipes, make planning and cooking them easy for you and know what's in it.">
-    <meta name="author" content="Vuyelwa Macanda">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Meal Plan 101 | Meals at your fingertips">
+    <meta property="og:description"
+        content="Find recipes, plan your week of meals, build a grocery list and see estimated nutrition.">    <meta name="author" content="Vuyelwa Macanda">
     <link rel="stylesheet" href="styles/mealplan.css">
-    <link rel="icon" href="icon.svg" type="image">
-    <script src="js/main.js" defer></script>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
-    <header>
-        <img src="images/icon.svg" alt="Site Logo" width="100" height="100" class="logo">
-        <button id="ham-btn" class="hamburger" aria-label="Menu" aria-expanded="false"></button>
-        <nav id="nav-bar" class="navigation">
+    <a class="skip" href="#app">Skip to main content</a>
+
+    <header class="site-header">
+        <a class="brand" href="#/home">
+            <img src="images/icon.svg" alt="" width="50" height="50" class="logo">
+            <span>Meal Plan 101</span>
+        </a>
+
+        <button id="ham-btn" class="hamburger" type="button" aria-label="Menu" aria-expanded="false"
+            aria-controls="nav-bar"></button>
+        <nav id="nav-bar" class="navigation" aria-label="Main">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="weekplan.html">Weekly Meal Plan</a></li>
-                <li><a href="grocerylist.html">Grocery List</a></li>
-                <li><a href="mealpage.html">Favourites</a></li>
+                <li><a href="#/home" data-nav="home">Home</a></li>
+                <li><a href="#/planner" data-nav="planner">Weekly Meal Plan</a></li>
+                <li><a href="#/grocery" data-nav="grocery">Grocery List</a></li>
+                <li><a href="#/favorites" data-nav="favorites">Favourites</a></li>
             </ul>
         </nav>
     </header>
-    <main>
-        <footer>
-            <p>Website by Vuyelwa Macanda || WDD330 Final Project</p>
-        </footer>
-    </main>
+
+    <main id="app" tabindex="-1"></main>
+
+    <dialog id="plan-dialog" aria-labelledby="add-plan">
+      <dialog id="plan-dialog" aria-labelledby="add-plan">
+        <form method="dialog">
+            <h2 id="add-plan">Add to meal plan</h2>
+            <p id="plan-meal" class="dialog-meal"></p>
+            <label for="day-meal">Day</label>
+            <select id="day-meal"></select>
+            <label for="meal-slot">Meal</label>
+            <select id="meal-slot"></select>
+            <div class="actions">
+                <button type="submit" value="add">Add meal to plan</button>
+                <button type="submit" value="cancel" class="secondary" formnovalidate>Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <p id="toast" role="status" aria-live="polite"></p>
+
+
+    <footer>
+        <p>Recipes from <a href="https://www.themealdb.com">TheMealDB</a>. Nutrition data from <a
+                href="https://world.openfoodfacts.org">Open Food Facts</a> (ODbL license).</p>
+        <p>Nutrition figures are rough estimates for planning only, not medical or dietary advice.</p>
+        <p>Website by Vuyelwa Macanda || WDD330 Final Project</p>
+    </footer>
+
 </body>
 
 </html>

@@ -1,0 +1,11 @@
+{
+    "name": "plateplan",
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "lint": "eslint js"
+    },
+    "devDependencies": {
+        "eslint": "^9.0.0"
+    }
+}
