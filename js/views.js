@@ -1,4 +1,3 @@
-
 import { searchMeals, getMeal, randomMeal, getCategories, getAreas, filterMeals, getIngredients } from './mealApi.js';
 import { lookupNutrition } from './nutritionApi.js';
 import { measureToGrams, scaleNutrition, addTotals, emptyTotals } from './nutritionCalc.js';

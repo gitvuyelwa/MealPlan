@@ -1,6 +1,5 @@
 const UNIT_TO_GRAMS = { g: 1, kg: 1000, oz: 28.35, lb: 453.6, lbs: 453.6, ml: 1, l: 1000 };
 
-/** Convert "1 1/2", "1/2", or "2.5" into a number. */
 function toNumber(text) {
   return text.trim().split(/\s+/).reduce((sum, part) => {
     if (part.includes('/')) {

@@ -49,8 +49,6 @@ function animateEnter() {
 }
 
 
-/* @param {boolean} moveFocus*/
-
 async function handleRoute(moveFocus = true) {
   const { name, id } = currentRoute();
   updateNav(name);
