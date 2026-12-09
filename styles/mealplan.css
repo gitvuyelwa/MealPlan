@@ -1,33 +1,22 @@
-/* ==========================================================================
-   Meal Plan 101 styles
-   1. Design tokens   2. Base   3. Header & nav   4. Buttons & forms
-   5. Meal cards      6. Detail 7. Planner        8. Grocery list
-   9. Messages, dialog, toast   10. Footer        11. Animations
-   ========================================================================== */
-
-/* ---------- 1. Design tokens ---------- */
 :root {
     --lavender: #b6afe4;
     --lavender-soft: #f3f1fd;
     --blue: #65a1c8;
     --blue-dark: #2c6a94;
-    /* text/links on light backgrounds (AA contrast) */
     --chocolate: #41303e;
     --brown: #724646;
     --text-light: #e3dfff;
     --ink: #2a2029;
     --muted: #4f4553;
-    /* secondary text (AA on white and lavender-soft) */
     --line: #d8d3ee;
     --tomato: #a8321f;
     --current: #5a5779;
     --radius: 12px;
     --shadow: 0 6px 18px rgb(65 48 62 / 0.12);
     --font-body: "Google Sans Code", ui-monospace, monospace;
-    --font-head: Fraunces, Georgia, serif;
+    --font-head: Georgia, serif;
 }
 
-/* ---------- 2. Base ---------- */
 *,
 *::before,
 *::after {
@@ -107,7 +96,6 @@ main {
     outline-offset: 2px;
 }
 
-/* Visually hidden but still read by screen readers */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -133,7 +121,6 @@ main {
     left: 0.5rem;
 }
 
-/* ---------- 3. Header & nav ---------- */
 .site-header {
     position: sticky;
     top: 0;
@@ -239,7 +226,6 @@ main {
     }
 }
 
-/* ---------- 4. Buttons & forms ---------- */
 button,
 .button {
     display: inline-flex;
@@ -376,7 +362,6 @@ label {
     margin: 0.75rem 0;
 }
 
-/* ---------- 5. Meal cards ---------- */
 .meal-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -394,30 +379,10 @@ label {
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-/* Stagger the card entrance animation */
 .meal-card:nth-child(2) {
     animation-delay: 0.04s;
 }
 
-/* .meal-card:nth-child(3) {
-    animation-delay: 0.08s;
-}
-
-.meal-card:nth-child(4) {
-    animation-delay: 0.12s;
-}
-
-.meal-card:nth-child(5) {
-    animation-delay: 0.16s;
-}
-
-.meal-card:nth-child(6) {
-    animation-delay: 0.2s;
-}
-
-.meal-card:nth-child(n + 7) {
-    animation-delay: 0.24s;
-} */
 
 .meal-card:hover {
     transform: translateY(-3px);
@@ -467,7 +432,6 @@ label {
     font-size: 0.8rem;
 }
 
-/* ---------- 6. Detail page ---------- */
 .back {
     display: inline-block;
     margin-bottom: 0.75rem;
@@ -534,14 +498,6 @@ label {
     animation-delay: 0.06s;
 }
 
-.tile:nth-child(3) {
-    animation-delay: 0.12s;
-}
-
-.tile:nth-child(4) {
-    animation-delay: 0.18s;
-}
-
 .tile dt {
     font-size: 0.8rem;
     color: var(--muted);
@@ -558,7 +514,6 @@ label {
     color: var(--muted);
 }
 
-/* ---------- 7. Planner ---------- */
 .planner {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -599,7 +554,6 @@ label {
     margin-top: 1.5rem;
 }
 
-/* ---------- 8. Grocery list ---------- */
 .grocery li {
     border-bottom: 1px solid var(--line);
 }
@@ -634,7 +588,6 @@ label {
     font-size: 0.9rem;
 }
 
-/* ---------- 9. Messages, dialog, toast ---------- */
 .banner {
     padding: 1rem;
     border: 2px solid var(--tomato);
@@ -713,7 +666,6 @@ dialog select {
     transform: translate(-50%, 0);
 }
 
-/* ---------- 10. Footer ---------- */
 .site-footer {
     padding: 1.25rem 1rem;
     background: var(--chocolate);
@@ -727,7 +679,6 @@ dialog select {
 }
 
 
-/* ---------- 11. Animations ---------- */
 @keyframes fade-in {
     from {
         opacity: 0;
@@ -804,7 +755,6 @@ dialog select {
     animation: fade-in 0.35s ease;
 }
 
-/* Loading placeholders */
 .skeleton {
     animation: none;
 }
@@ -826,7 +776,6 @@ dialog select {
     width: 70%;
 }
 
-/* Played on "Add to plan" after a meal is added */
 .bounce {
     animation: bounce 0.6s ease;
 }

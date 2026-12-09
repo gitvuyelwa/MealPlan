@@ -1,7 +1,3 @@
-/**
- * main.js - entry point: mobile menu, hash routing and delegated actions.
- * Views render dynamic markup into #app; header, footer, dialog and toast are static in index.html.
- */
 import {
   renderHome, renderMeal, renderPlanner, renderFavorites, renderGrocery,
   showIngredientNutrition, retry,
@@ -30,14 +26,14 @@ function currentRoute() {
   return { name: routes[route] ? route : 'home', id };
 }
 
-/** Open or close the mobile navigation menu. */
+
 function toggleMenu(forceOpen) {
   const isOpen = hamBtn.classList.toggle('show', forceOpen);
   navBar.classList.toggle('show', isOpen);
   hamBtn.setAttribute('aria-expanded', String(isOpen));
 }
 
-/** Mark the active nav link with aria-current. */
+
 function updateNav(route) {
   document.querySelectorAll('#nav-bar a').forEach((link) => {
     if (link.dataset.nav === route) link.setAttribute('aria-current', 'page');
@@ -45,17 +41,16 @@ function updateNav(route) {
   });
 }
 
-/** Play the page-enter animation on #app. */
+
 function animateEnter() {
   app.classList.remove('enter');
-  void app.offsetWidth; // force a reflow so the animation restarts
+  void app.offsetWidth; 
   app.classList.add('enter');
 }
 
-/**
- * Render the view for the current hash.
- * @param {boolean} moveFocus - false when re-rendering the same page after an action
- */
+
+/* @param {boolean} moveFocus*/
+
 async function handleRoute(moveFocus = true) {
   const { name, id } = currentRoute();
   updateNav(name);
@@ -65,11 +60,11 @@ async function handleRoute(moveFocus = true) {
     app.focus();
     window.scrollTo(0, 0);
   } else if (!app.contains(document.activeElement)) {
-    app.focus({ preventScroll: true }); // keep keyboard users inside the page after a re-render
+    app.focus({ preventScroll: true }); 
   }
 }
 
-/** Add the chosen meal to the plan and confirm with a toast and bounce. */
+
 function addToPlan(meal, day, slot, trigger) {
   planner.add(day, slot, meal);
   showToast(`${meal.name} added to ${day} ${slot.toLowerCase()}`);
@@ -82,10 +77,10 @@ function addToPlan(meal, day, slot, trigger) {
 
 const planDialog = new PlanDialog(document.querySelector('#plan-dialog'), addToPlan);
 
-/** Read the meal stored on a button's data attributes. */
+
 const mealFrom = (el) => ({ id: el.dataset.id, name: el.dataset.name, thumb: el.dataset.thumb });
 
-/** Toggle a favorite and update every matching button on the page. */
+
 function toggleFavorite(el) {
   const meal = mealFrom(el);
   const isFav = favorites.toggle(meal);
@@ -97,12 +92,12 @@ function toggleFavorite(el) {
   document.querySelectorAll(`[data-action="fav"][data-id="${CSS.escape(meal.id)}"]`).forEach((btn) => {
     btn.outerHTML = favButton({ idMeal: meal.id, strMeal: meal.name, strMealThumb: meal.thumb }, isFav);
   });
-  // outerHTML replaced the clicked button, so give focus to its replacement.
+ 
   const fresh = document.querySelector(`[data-action="fav"][data-id="${CSS.escape(meal.id)}"]`);
   if (fresh) fresh.focus({ preventScroll: true });
 }
 
-/** Copy the grocery list as plain text. */
+
 async function copyGroceryList() {
   const text = [...document.querySelectorAll('#grocery li')]
     .map((li) => `${li.querySelector('.item-name').textContent} ${li.querySelector('.qty').textContent}`.trim())
@@ -115,7 +110,7 @@ async function copyGroceryList() {
   }
 }
 
-/** Handle every button click that carries a data-action attribute. */
+
 function handleClick(event) {
   const el = event.target.closest('[data-action]');
   if (!el || el.tagName === 'SELECT' || el.tagName === 'INPUT') return;
@@ -150,7 +145,7 @@ function handleClick(event) {
   }
 }
 
-/** Handle select and checkbox changes. */
+
 function handleChange(event) {
   const el = event.target.closest('[data-action]');
   if (!el) return;

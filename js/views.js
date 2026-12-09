@@ -1,6 +1,4 @@
-/**
- * views.js - one render function per page. Each writes into the #app element.
- */
+
 import { searchMeals, getMeal, randomMeal, getCategories, getAreas, filterMeals, getIngredients } from './mealApi.js';
 import { lookupNutrition } from './nutritionApi.js';
 import { measureToGrams, scaleNutrition, addTotals, emptyTotals } from './nutritionCalc.js';
@@ -11,14 +9,14 @@ import { debounce, esc, $ } from './utils.js';
 import { mealCard, skeletonCards, errorBanner, emptyState, nutritionTiles, planButton, favButton, tags } from './ui.js';
 
 const CHIPS = ['Beef', 'Chicken', 'Seafood', 'Vegetarian', 'Dessert'];
-let retryAction = null; // what the "Try again" button re-runs
+let retryAction = null; 
 
-/** Re-run the last failed load. */
+
 export function retry() {
   if (retryAction) retryAction();
 }
 
-/** Home: search, filters, and results. */
+
 export function renderHome(app) {
   document.title = 'Meal Plan 101 | Find a meal';
   app.innerHTML = `<section class="hero" aria-labelledby="home-title">
@@ -44,7 +42,6 @@ export function renderHome(app) {
   const category = $('#category');
   const area = $('#area');
 
-  /** Show skeletons, run the loader, then show cards or a message. */
   async function show(heading, loader) {
     $('#results-title').textContent = heading;
     results.innerHTML = skeletonCards();
@@ -96,18 +93,18 @@ export function renderHome(app) {
     }
   });
 
-  // Fill the filter dropdowns; the page still works if these requests fail.
+  
   getCategories().then((list) => {
     category.insertAdjacentHTML('beforeend', list.map((c) => `<option>${esc(c.strCategory)}</option>`).join(''));
-  }).catch(() => { /* filters stay on "All" */ });
+  }).catch(() => {  });
   getAreas().then((list) => {
     area.insertAdjacentHTML('beforeend', list.map((a) => `<option>${esc(a)}</option>`).join(''));
-  }).catch(() => { /* filters stay on "All" */ });
+  }).catch(() => {  });
 
   show('Chicken meals', () => filterMeals('c', 'Chicken'));
 }
 
-/** Show nutrition for one ingredient in the panel on the detail page. */
+
 export async function showIngredientNutrition(name) {
   const panel = $('#nutrition-panel');
   if (!panel) return;
@@ -123,13 +120,13 @@ export async function showIngredientNutrition(name) {
   }
 }
 
-/** Estimate a meal's nutrition from its ingredients with weight or volume measures. */
+
 async function estimateMeal(meal, ingredients) {
   const out = $('#estimate-out');
   const usable = ingredients
     .map((item) => ({ ...item, grams: measureToGrams(item.measure) }))
     .filter((item) => item.grams)
-    .slice(0, 8); // keep within the Open Food Facts request limit
+    .slice(0, 8); 
   if (!usable.length) {
     out.innerHTML = emptyState('No ingredients have gram or millilitre measures, so a total cannot be estimated.');
     return;
@@ -145,7 +142,7 @@ async function estimateMeal(meal, ingredients) {
         counted += 1;
       }
     } catch {
-      break; // stop on a rate limit or network error and show what we have
+      break; 
     }
   }
   if (!counted) {
@@ -159,7 +156,7 @@ async function estimateMeal(meal, ingredients) {
   out.innerHTML = `${nutritionTiles(totals, 'Estimated nutrition for this meal')}<p class="note">Estimate based on ${counted} of ${ingredients.length} ingredients. Only ingredients measured in grams or millilitres are counted.</p>`;
 }
 
-/** Meal detail page. */
+
 export async function renderMeal(app, id) {
   document.title = 'Meal Plan 101 | Recipe';
   app.innerHTML = '<h1>Loading meal...</h1><p class="empty">Fetching the recipe from TheMealDB.</p>';
@@ -205,7 +202,7 @@ export async function renderMeal(app, id) {
   }
 }
 
-/** Weekly planner with daily and weekly estimated totals. */
+
 export function renderPlanner(app) {
   document.title = 'Meal Plan 101 | Weekly planner';
   const saved = loadData('mealTotals', {});
@@ -235,7 +232,7 @@ export function renderPlanner(app) {
     <a class="button" href="#/grocery">Make grocery list</a></section>`;
 }
 
-/** Saved favourites. */
+
 export function renderFavorites(app) {
   document.title = 'Meal Plan 101 | Favourites';
   const items = favorites.list();
@@ -244,7 +241,7 @@ export function renderFavorites(app) {
     : emptyState('No favourites yet. Choose "Save" on a meal to keep it here.')}`;
 }
 
-/** Grocery list built from the plan, with check-off. */
+
 export async function renderGrocery(app) {
   document.title = 'Meal Plan 101 | Grocery list';
   if (!planner.entries().length) {
