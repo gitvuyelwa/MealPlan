@@ -648,13 +648,20 @@ label {
 }
 
 dialog {
-    width: min(26rem, 92vw);
+    width: min(32rem, 92vw);
+    max-height: 80vh;
     margin: auto;
     padding: 1.5rem;
     border: 2px solid var(--chocolate);
     border-radius: var(--radius);
     background: #fff;
     color: var(--ink);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+dialog::-webkit-scrollbar {
+    display: none;
 }
 
 dialog[open] {
@@ -719,9 +726,6 @@ dialog select {
     color: #fff;
 }
 
-.site-footer :focus-visible {
-    outline-color: var(--text-light);
-}
 
 /* ---------- 11. Animations ---------- */
 @keyframes fade-in {

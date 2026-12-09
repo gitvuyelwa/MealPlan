@@ -24,7 +24,7 @@ const routes = {
   meal: (id) => renderMeal(app, id),
 };
 
-/** Read the current route name and optional id from the hash (e.g. #/meal/52772). */
+
 function currentRoute() {
   const [route, id] = location.hash.replace(/^#\/?/, '').split('/');
   return { name: routes[route] ? route : 'home', id };
